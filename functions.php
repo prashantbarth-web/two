@@ -62,14 +62,6 @@ add_action( 'wp_enqueue_scripts', 'egov_enqueue_google_fonts' );
  */
 function egov_enqueue_homepage_scripts() {
 	if ( is_front_page() ) {
-		wp_enqueue_script(
-			'egov-homepage-script',
-			get_stylesheet_directory_uri() . '/assets/js/homepage.js',
-			array(),
-			EGOV_CHILD_VERSION,
-			true
-		);
-
 		// Add inline script for animations and interactions
 		$homepage_script = "
 		document.addEventListener('DOMContentLoaded', function() {
@@ -135,7 +127,7 @@ function egov_enqueue_homepage_scripts() {
 		});
 		";
 
-		wp_add_inline_script( 'egov-homepage-script', $homepage_script );
+		wp_add_inline_script( 'astra-theme-css', $homepage_script );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'egov_enqueue_homepage_scripts' );
@@ -181,49 +173,6 @@ function egov_theme_support() {
 add_action( 'after_setup_theme', 'egov_theme_support' );
 
 /**
- * Create Homepage Assets Directory
- */
-function egov_create_assets_directory() {
-	$stylesheet_dir = get_stylesheet_directory();
-	$assets_dirs = array(
-		$stylesheet_dir . '/assets',
-		$stylesheet_dir . '/assets/js',
-		$stylesheet_dir . '/assets/css',
-		$stylesheet_dir . '/assets/images',
-	);
-
-	foreach ( $assets_dirs as $dir ) {
-		if ( ! is_dir( $dir ) ) {
-			wp_mkdir_p( $dir );
-		}
-	}
-}
-register_activation_hook( __FILE__, 'egov_create_assets_directory' );
-
-/**
- * Create homepage.js if it doesn't exist
- */
-function egov_create_homepage_js() {
-	$js_file = get_stylesheet_directory() . '/assets/js/homepage.js';
-	
-	if ( ! file_exists( $js_file ) ) {
-		$js_content = <<<'JS'
-/**
- * Homepage JavaScript
- * eGovtSchemes.com
- */
-
-document.addEventListener('DOMContentLoaded', function() {
-	console.log('eGovtSchemes homepage loaded');
-});
-JS;
-
-		$filesystem_check = wp_safe_remote_post( add_query_arg( 'action', 'create_homepage_js', admin_url( 'admin-ajax.php' ) ) );
-	}
-}
-add_action( 'wp_loaded', 'egov_create_homepage_js' );
-
-/**
  * Remove WordPress Version from Header
  */
 remove_action( 'wp_head', 'wp_generator' );
@@ -251,18 +200,6 @@ function egov_get_latest_posts( $count = 6, $category = '' ) {
 
 	return new WP_Query( $args );
 }
-
-/**
- * Add Astra Hook Support
- */
-function egov_astra_hooks_support() {
-	// This function ensures Astra child theme hooks work properly
-	do_action( 'astra_header_top' );
-	do_action( 'astra_header_bottom' );
-	do_action( 'astra_footer_top' );
-	do_action( 'astra_footer_bottom' );
-}
-add_action( 'wp', 'egov_astra_hooks_support' );
 
 /**
  * Sanitize HTML Output

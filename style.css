@@ -710,6 +710,15 @@ a:hover {
 	border-bottom-color: var(--color-primary);
 }
 
+.tab-content {
+	display: none;
+}
+
+.tab-content.active-tab {
+	display: block;
+	animation: fadeIn 0.3s ease-in-out;
+}
+
 .state-schemes-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));

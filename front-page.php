@@ -331,9 +331,9 @@ get_header();
 					);
 
 					foreach ( $state_schemes as $state => $schemes ) {
-						$display = ( $state === 'up' ) ? 'display: block;' : 'display: none;';
+						$active_class = ( $state === 'up' ) ? 'active-tab' : '';
 						?>
-						<div class="tab-content" id="tab-<?php echo esc_attr( $state ); ?>" style="<?php echo esc_attr( $display ); ?>">
+						<div class="tab-content <?php echo esc_attr( $active_class ); ?>" id="tab-<?php echo esc_attr( $state ); ?>">
 							<div class="state-schemes-grid">
 								<?php
 								foreach ( $schemes as $scheme ) {
